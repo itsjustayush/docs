@@ -1,0 +1,51 @@
+---
+title: "Configure Beton: Browser, Search Engine, and Display"
+sidebarTitle: "Settings"
+description: "View and update Beton's local configuration using beton config. Set your default browser, search engine, display style, and more — all stored locally."
+---
+
+Beton stores configuration locally in a JSON file. You can view and update settings using `beton config` or by editing the file directly. No account or internet connection is required — every change takes effect immediately on your machine.
+
+## View configuration
+
+Use `beton config show` to print all current settings as JSON.
+
+```bash
+beton config show
+```
+
+## Update settings
+
+Use `beton config set <key> <value>` to update a setting. The new value is written to your local config file straight away.
+
+```bash
+# Set a new value
+beton config set browser chrome
+beton config set search_engine duckduckgo
+beton config set plain true
+```
+
+## Available settings
+
+<ParamField path="browser" type="string" default="default">
+  The default browser used by `beton search` and `beton open` when opening URLs.
+  Accepted values: `default` (your system default browser), `chrome`, `edge`, `firefox`.
+</ParamField>
+
+<ParamField path="search_engine" type="string" default="google">
+  The default search engine used by `beton search` when no `--engine` flag is provided.
+  Accepted values: `google`, `bing`, `duckduckgo`, `youtube`, `github`, `maps`.
+</ParamField>
+
+<ParamField path="style" type="string" default="default">
+  Controls the visual display style for Beton's Rich-rendered output.
+</ParamField>
+
+<ParamField path="plain" type="boolean" default="false">
+  When set to `true`, disables color output and all decorative Rich formatting. Useful in
+  scripts, CI environments, or terminals that don't support ANSI color. Accepted values: `true`, `false`.
+</ParamField>
+
+<Note>
+  All settings are stored in a local JSON config file — nothing is sent to a server. Run `beton path` to find the exact location of your config file on disk.
+</Note>

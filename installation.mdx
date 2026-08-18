@@ -1,0 +1,105 @@
+---
+title: "Install Beton on Windows, macOS, or Linux — Setup Guide"
+sidebarTitle: "Installation"
+description: "Install Beton on any platform using pip or from source. Requires Python 3.10 or later. Verify your setup with beton doctor after installing."
+---
+
+Beton is a Python package that installs as a single `beton` command on your system path. You can install the latest release from PyPI in under a minute, or clone the repository to work directly from source. Either way, running `beton doctor` at the end confirms that your environment is ready to go.
+
+## Prerequisites
+
+Before installing, make sure you have:
+
+- **Python 3.10 or later** — check with `python --version` or `python3 --version`
+- **pip** — bundled with Python 3.10+; check with `pip --version`
+
+## Installation
+
+<Steps>
+  <Step title="Install Beton">
+    Choose the installation method that fits your workflow.
+
+    <Tabs>
+      <Tab title="From PyPI">
+        Install the latest stable release directly from the Python Package Index:
+
+        ```bash
+        pip install beton-cli
+        ```
+
+        This installs the `beton` command globally (or inside your active virtual environment). If pip warns about a user-level install, add `--user` or activate a virtual environment first.
+      </Tab>
+      <Tab title="From Source">
+        Clone the repository and install an editable copy. This is the recommended approach if you want to follow development or contribute:
+
+        ```bash title="Clone and install"
+        git clone https://github.com/itsjustayush/beton-cli.git
+        cd beton-cli
+        python -m venv .venv
+
+        # Activate the virtual environment
+        # On Linux/macOS:
+        source .venv/bin/activate
+        # On Windows:
+        .venv\Scripts\activate
+
+        pip install -e ".[dev]"
+        ```
+
+        The `[dev]` extra installs pytest so you can run the test suite with `pytest` from the project root. Once the install completes, run `beton doctor` to confirm everything is working:
+
+        ```bash
+        beton doctor
+        ```
+
+        **Quick checkout without installing:**
+        If you just want to explore the code without an editable install, you can run Beton directly:
+
+        ```bash
+        PYTHONPATH=src python -m beton --help
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Verify your installation">
+    Run the built-in diagnostics command to confirm that Beton is installed correctly and to see which optional capabilities are available on your platform:
+
+    ```bash
+    beton doctor
+    ```
+
+    You should see output similar to the following:
+
+    ```
+    ┌─────────────────── BETON diagnostics ───────────────────┐
+    │ Check             │ Value              │ Detail           │
+    ├───────────────────┼────────────────────┼──────────────────┤
+    │ Python            │ 3.12.2             │ ok               │
+    │ Operating system  │ macOS-14.4-...     │ ok               │
+    │ Data directory    │ ~/Library/...      │ writable         │
+    │ xdg-open          │ missing            │ Linux path opener│
+    │ Google Chrome     │ available          │ optional         │
+    │ Microsoft Edge    │ not found          │ optional         │
+    │ Firefox           │ available          │ optional         │
+    └──────────────────────────────────────────────────────────┘
+    ```
+
+    Items marked `optional` are not required for Beton to work — they simply unlock additional functionality such as opening a specific browser or using `beton open` to launch GUI apps.
+  </Step>
+</Steps>
+
+<Note>
+  Set the `BETON_HOME` environment variable to point Beton's data directory at a custom location. This is useful for testing isolated configurations or keeping notes in a synced folder:
+
+  ```bash
+  BETON_HOME=/tmp/beton-test beton note "isolated test note"
+  ```
+
+  On Windows, set the variable in your session before running any `beton` command:
+
+  ```bash
+  set BETON_HOME=C:\Users\you\beton-data
+  beton path
+  ```
+</Note>

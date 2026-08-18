@@ -1,0 +1,73 @@
+---
+title: "Beton Aliases: Manage App, URL, and Path Shortcuts"
+sidebarTitle: "Aliases"
+description: "Create short aliases for applications, URLs, and folders in Beton. Open your favorite tools with a single word — beton open github, beton open code."
+---
+
+Aliases let you assign short, memorable names to applications, URLs, and folders so you can open them with a single word. Instead of typing a full path or URL, you define the alias once and reach it instantly with `beton open <alias>`.
+
+## Built-in aliases
+
+Beton ships with a set of common aliases ready to use out of the box.
+
+| Alias | Type | Target |
+|---|---|---|
+| `chrome` | app | chrome |
+| `code` | app | code |
+| `spotify` | app | spotify |
+| `youtube` | url | https://www.youtube.com |
+| `github` | url | https://github.com |
+| `figma` | url | https://www.figma.com |
+
+## List app aliases
+
+To see every app alias currently configured — including any you've added yourself — run:
+
+```bash
+beton apps
+```
+
+`beton apps` shows only aliases of kind `app` along with a status indicating whether the target executable is detected on your `PATH`. URL and path aliases are managed directly in the config file.
+
+## Adding aliases
+
+Aliases are stored in your local config file under the `aliases` key. To add a custom alias, open the config file and add an entry with a `kind` and a `value`. The three supported kinds are described in the next section.
+
+```json
+{
+  "aliases": {
+    "docs": { "kind": "url", "value": "https://docs.example.com" },
+    "notes": { "kind": "path", "value": "/home/user/notes" },
+    "terminal": { "kind": "app", "value": "wt" }
+  }
+}
+```
+
+## Alias types
+
+<CardGroup cols={3}>
+  <Card title="url" icon="link">
+    Opens a URL in your configured browser. Use this for any web destination — dashboards, documentation sites, or internal tools.
+  </Card>
+  <Card title="app" icon="window">
+    Launches an application by its executable name. The name must be resolvable on your system `PATH` (e.g. `code`, `wt`, `slack`).
+  </Card>
+  <Card title="path" icon="folder-open">
+    Opens a file or folder using your operating system's default handler — the same as double-clicking it in a file manager.
+  </Card>
+</CardGroup>
+
+## Using aliases
+
+Once an alias is defined, pass its name to `beton open`:
+
+```bash
+beton open youtube
+beton open github
+beton open docs
+beton open notes
+```
+
+<Tip>
+  Run `beton path` to find the exact location of your config file so you can open and edit it directly in any text editor.
+</Tip>

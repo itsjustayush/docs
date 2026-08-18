@@ -1,0 +1,123 @@
+---
+title: "Beton Quickstart: Your First Commands in 5 Minutes"
+sidebarTitle: "Quickstart"
+description: "Learn the core Beton commands in under 5 minutes: open apps, search the web, take a note, run a timer, and check your system capabilities."
+---
+
+Once Beton is installed, you are one command away from any everyday task on your computer. This guide walks you through the five most common workflows — opening things, searching the web, taking notes, running timers, and inspecting your environment — so you can be productive with Beton right away.
+
+<Steps>
+  <Step title="Meet the Beton interface">
+    Run `beton` with no arguments to see the brand screen and a set of quick-start examples:
+
+    ```bash
+    beton
+    ```
+
+    When you are ready to explore every available command, run the example-driven help:
+
+    ```bash
+    beton help
+    ```
+
+    For the full option reference on any individual command, append `--help`:
+
+    ```bash
+    beton open --help
+    beton search --help
+    ```
+  </Step>
+
+  <Step title="Open an app, URL, file, or folder">
+    `beton open` is your universal launcher. Pass a configured alias, a URL, an absolute file path, or the name of any application that is on your system `PATH`.
+
+    Open a configured app alias:
+
+    ```bash
+    beton open chrome
+    ```
+
+    Open a URL directly in your default browser:
+
+    ```bash
+    beton open https://github.com
+    ```
+
+    <Tip>
+      Not sure what will happen before you run it? Prefix any `open` command with `--dry-run` to see what Beton resolves without actually launching anything:
+
+      ```bash
+      beton --dry-run open https://github.com
+      ```
+    </Tip>
+
+    The default aliases — `chrome`, `code`, `spotify`, `youtube`, `github`, and `figma` — are pre-configured out of the box. Run `beton apps` to see the full list, or `beton config` to view and edit your settings.
+  </Step>
+
+  <Step title="Search the web">
+    `beton search` builds an encoded search URL and opens it in your browser. By default it uses Google and your system's default browser.
+
+    ```bash
+    beton search "python tutorials"
+    ```
+
+    Use `--browser` to pick a specific browser and `--incognito` to open a private window:
+
+    ```bash
+    beton search "private query" --browser chrome --incognito
+    ```
+
+    Switch search engines with `--engine`. Supported options are `google`, `bing`, `duckduckgo`, `youtube`, `github`, and `maps`:
+
+    ```bash
+    beton search "beton-cli" --engine github
+    ```
+
+    <Note>
+      `--incognito` requires an explicit `--browser` selection. It is intentionally not supported with `--browser default` because a generic browser handoff cannot guarantee a private window.
+    </Note>
+  </Step>
+
+  <Step title="Take a note and review it later">
+    `beton note` appends a timestamped Markdown entry to your local notes file. Optionally add a tag to keep related notes organised.
+
+    ```bash
+    beton note "finish project" --tag work
+    ```
+
+    To see every note you have written today:
+
+    ```bash
+    beton today
+    ```
+
+    Notes are stored as plain Markdown in your local data directory. Run `beton path` to see exactly where that is on your machine.
+  </Step>
+
+  <Step title="Run a countdown timer">
+    `beton timer` starts a foreground countdown in your terminal. Pass a duration as plain minutes (`25`), with a unit suffix (`25m`, `90s`, `2h`), and an optional label to keep track of what you are timing.
+
+    ```bash
+    beton timer 25m --label Focus
+    ```
+
+    Beton prints progress updates at the start, every completed minute, and during the final five seconds, then announces when the timer is done. Press `Ctrl+C` at any time to stop the timer early.
+  </Step>
+</Steps>
+
+## Explore More
+
+<CardGroup cols={2}>
+  <Card title="Open Command" icon="folder-open" href="/commands/open">
+    Learn every target type `beton open` supports: aliases, URLs, local paths, and application names.
+  </Card>
+  <Card title="Search Command" icon="magnifying-glass" href="/commands/search">
+    Full reference for engines, browser selection, and private-mode options.
+  </Card>
+  <Card title="Notes & Today" icon="note-sticky" href="/commands/notes">
+    How notes are stored, how to use tags, and how to find past entries.
+  </Card>
+  <Card title="Configuration" icon="gear" href="/configuration/settings">
+    Set your default browser, search engine, and custom app aliases in your local config file.
+  </Card>
+</CardGroup>

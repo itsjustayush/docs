@@ -1,0 +1,113 @@
+---
+title: "Beton Global Flags: --dry-run, --plain, --version, --help"
+sidebarTitle: "Global Flags"
+description: "Reference for Beton's global flags that apply to all commands: --dry-run for previewing actions, --plain for minimal output, --version, and --help."
+---
+
+Global flags are placed before the subcommand name and affect every command you run. They let you control output style, preview behavior, and retrieve metadata about your Beton installation — without changing what a command does. You can mix and match them freely, and they work consistently regardless of which subcommand follows.
+
+## Usage pattern
+
+```bash
+beton [GLOBAL FLAGS] <command> [command args and flags]
+```
+
+---
+
+## `--dry-run`
+
+<ParamField query="--dry-run" type="boolean flag">
+  Preview what Beton would do without performing any external action. No files are opened, no browsers are launched, and no system commands are executed. Use this to verify your command before committing to it.
+</ParamField>
+
+`--dry-run` is especially useful before running destructive or hard-to-reverse actions like `system sleep` or `system shutdown`. Beton will print a description of the action it would have taken and then exit cleanly.
+
+```bash
+beton --dry-run open https://github.com
+beton --dry-run search "query"
+beton --dry-run system sleep
+```
+
+<Tip>
+  Pair `--dry-run` with `--plain` when capturing preview output in scripts or CI pipelines — the combination gives you clean, unformatted lines that are easy to parse.
+</Tip>
+
+---
+
+## `--plain`
+
+<ParamField query="--plain" type="boolean flag">
+  Disable Rich formatting — no colors, panels, or icons. Output is rendered as plain text. Useful for scripts, log files, piping to other tools, and minimal terminal environments that don't support ANSI escape codes.
+</ParamField>
+
+When you run Beton in a context where Rich's formatted output would produce garbage characters (such as a log aggregator or a non-interactive shell), `--plain` strips all decoration and returns readable text.
+
+```bash
+beton --plain doctor
+beton --plain today
+```
+
+<Note>
+  You can also set `plain = true` permanently in your config file so that every invocation defaults to plain output. See the [Settings](/configuration/settings) page for details.
+</Note>
+
+---
+
+## `--verbose`
+
+<ParamField query="--verbose" type="boolean flag">
+  Show additional execution details. For example, after running `beton config set`, verbose mode prints the full updated configuration alongside the confirmation message.
+</ParamField>
+
+`--verbose` is most useful when you want to confirm exactly what changed after a command, or when diagnosing unexpected behavior without resorting to `beton doctor`.
+
+```bash
+beton --verbose config set browser chrome
+```
+
+---
+
+## `--version`
+
+<ParamField query="--version" type="boolean flag">
+  Print the current Beton version string and exit immediately. No subcommand is needed.
+</ParamField>
+
+Use this to confirm which release you have installed, or to include version information in a bug report.
+
+```bash
+beton --version
+# Output: BETON 0.1.0
+```
+
+---
+
+## `--help`
+
+<ParamField query="--help" type="boolean flag">
+  Show help text and exit. When used alone, it prints top-level help. When used after a subcommand name, it prints help specific to that subcommand — including its arguments, flags, and a short description.
+</ParamField>
+
+`--help` is always safe to run: it never performs any action and never modifies state.
+
+```bash
+beton --help
+beton open --help
+beton search --help
+beton system --help
+```
+
+---
+
+## Combining flags
+
+Global flags compose with each other and with any subcommand. The order of multiple global flags does not matter as long as they all appear before the subcommand name.
+
+```bash
+# Preview a search in plain mode
+beton --dry-run --plain search "test query"
+```
+
+<Warning>
+  Global flags must come **before** the subcommand name. Placing them after the subcommand (e.g., `beton search "query" --dry-run`) will cause Beton to treat them as unknown command flags and may produce an error.
+</Warning>

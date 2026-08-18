@@ -1,0 +1,51 @@
+---
+title: "Beton Dry-Run: Preview Commands Without Side Effects"
+sidebarTitle: "Dry Run"
+description: "Use --dry-run to see exactly what Beton would do before it acts. Preview browser launches, system commands, and file actions without side effects."
+---
+
+`--dry-run` is a global flag that shows what Beton would do without actually doing it. No browser opens, no file is written, and no signal is sent to the OS — you get a plain description of the action that would have been taken, making it safe to run anywhere.
+
+## Usage
+
+Place `--dry-run` immediately after `beton`, before the subcommand:
+
+```bash
+beton --dry-run open https://github.com
+beton --dry-run search "electrostatics"
+beton --dry-run system restart
+beton --dry-run system shutdown
+beton --dry-run timer 25
+beton --dry-run clip
+```
+
+Beton will print a description of what it would do — the resolved target, browser, engine, or OS command — and then exit without performing any action.
+
+## When to use dry-run
+
+<CardGroup cols={2}>
+  <Card title="Verify system commands" icon="shield-check">
+    Confirm the exact OS command Beton would issue before triggering a restart or shutdown. Especially useful when scripting system actions.
+  </Card>
+  <Card title="Check URL resolution" icon="link">
+    See how a target — alias, app name, or raw URL — resolves before committing to opening it in your browser.
+  </Card>
+  <Card title="Test configuration" icon="sliders">
+    Verify that your configured browser and search engine are picked up correctly without triggering a live search.
+  </Card>
+  <Card title="Scripts and automation" icon="terminal">
+    Validate Beton behavior inside shell scripts or CI pipelines before running the real thing against a live environment.
+  </Card>
+</CardGroup>
+
+## What dry-run shows
+
+When you run a command with `--dry-run`, Beton prints a human-readable summary of the action it would perform. For example, it shows the resolved URL, which browser would be launched, which search engine would handle the query, or which OS-level command would be sent for a system action. No external state changes at any point.
+
+## Commands that support dry-run
+
+`--dry-run` has a meaningful effect on commands that perform external actions: `open`, `search`, `system`, `timer`, and `clip`. Read-only commands such as `today`, `doctor`, and `path` produce the same output regardless of whether `--dry-run` is set, because they never cause side effects to begin with.
+
+<Note>
+`--dry-run` never writes files, opens browsers, or sends signals to the OS. It is completely safe to use in any environment, including production scripts and CI pipelines.
+</Note>

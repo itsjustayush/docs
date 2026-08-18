@@ -1,0 +1,55 @@
+---
+title: "Control Which Browser Beton Uses for Search and Open"
+sidebarTitle: "Browser Control"
+description: "Select Chrome, Edge, Firefox, or your system default for any Beton command. Enable private browsing mode for incognito searches from your terminal."
+---
+
+Beton lets you choose which browser opens when you search or open a URL — per-command or as a persistent default. Whether you want a specific browser for one search or want every `beton search` to open in Firefox, you have full control without leaving your terminal.
+
+## Per-command browser selection
+
+Pass `--browser` to any `search` or `open` command to override the default browser for that invocation only.
+
+```bash
+beton search "python docs" --browser chrome
+beton search "python docs" --browser edge
+beton search "python docs" --browser firefox
+beton open https://github.com --browser firefox
+```
+
+## Supported browsers
+
+| Browser | Value | Notes |
+|---|---|---|
+| System Default | `default` | Uses your OS's default browser |
+| Google Chrome | `chrome` | Must be installed and on PATH |
+| Microsoft Edge | `edge` | Must be installed and on PATH |
+| Mozilla Firefox | `firefox` | Must be installed and on PATH |
+
+## Private / incognito mode
+
+Add `--incognito` to open your search or URL in a private browsing window. You must also specify an explicit `--browser` — incognito mode is not available with `--browser default`.
+
+```bash
+beton search "private query" --browser chrome --incognito
+beton search "private query" --browser edge --incognito
+beton search "private query" --browser firefox --incognito
+```
+
+<Warning>
+`--incognito` is intentionally rejected when using `--browser default`. A generic OS browser handoff cannot guarantee that the browser will open a private window, so Beton requires you to name a specific browser when using incognito mode.
+</Warning>
+
+## Set a default browser
+
+To avoid passing `--browser` on every command, save your preference to config:
+
+```bash
+beton config set browser chrome
+```
+
+After this, all `beton search` and `beton open` commands will use Chrome unless you override it with `--browser` on a specific invocation.
+
+<Tip>
+Run `beton doctor` to see which browsers Beton has detected on your system before setting a default.
+</Tip>

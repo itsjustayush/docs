@@ -1,0 +1,58 @@
+---
+title: "beton timer — Run a Countdown Timer in Your Terminal"
+sidebarTitle: "timer"
+description: "Start a foreground countdown timer from your terminal with beton timer. Supports seconds, minutes, and hours. Add a label to identify your timer session."
+---
+
+`beton timer` starts a countdown directly in your terminal, ticking down to zero and notifying you when time is up. The timer runs in the foreground and displays a live countdown so you always know how much time remains — no browser tab or separate app required.
+
+## Syntax
+
+```bash
+beton timer <duration> [--label LABEL]
+```
+
+## Duration formats
+
+Beton accepts several natural shorthand formats so you can express any duration without doing mental arithmetic:
+
+| Format | Example | Meaning |
+|---|---|---|
+| Plain number | `25` | 25 minutes |
+| Minutes | `25m`, `25min`, or `25mins` | 25 minutes |
+| Seconds | `90s`, `90sec`, or `90secs` | 90 seconds |
+| Hours | `2h`, `2hr`, or `2hrs` | 2 hours |
+
+## Flags
+
+<ParamField path="duration" type="string" required>
+  How long to count down. Accepts a plain integer (interpreted as minutes) or a value with a unit suffix: `s`/`sec`/`secs` for seconds, `m`/`min`/`mins` for minutes, `h`/`hr`/`hrs` for hours.
+</ParamField>
+
+<ParamField query="--label" type="string">
+  An optional label displayed in the terminal during the countdown. Useful for distinguishing between multiple timer sessions or naming a Pomodoro block.
+</ParamField>
+
+## Examples
+
+```bash
+# 25-minute Pomodoro timer
+beton timer 25
+
+# Timer with a label
+beton timer 25m --label "Focus Session"
+beton timer 25 --label Physics
+
+# Short break timer
+beton timer 5m --label "Short Break"
+
+# 90-second timer
+beton timer 90s
+
+# 2-hour timer
+beton timer 2h --label "Deep Work"
+```
+
+<Note>
+  The timer runs in the foreground — your terminal will be occupied until the countdown completes. Press **Ctrl+C** to cancel the timer early.
+</Note>

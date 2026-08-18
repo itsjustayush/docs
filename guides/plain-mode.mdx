@@ -1,0 +1,60 @@
+---
+title: "Use Plain Mode for Clean, Undecorated Terminal Output"
+sidebarTitle: "Plain Mode"
+description: "Enable plain mode to strip colors and Rich formatting from Beton output. Ideal for scripts, logs, and terminals that don't support ANSI formatting."
+---
+
+Beton's default output uses Rich formatting — colored text, bordered panels, and status icons — to make results easy to scan in an interactive terminal. Plain mode strips all of that decoration down to simple text, which is exactly what you want when piping output to a file, running inside a script, or working in a terminal that doesn't support ANSI escape codes.
+
+## Enable plain mode per-command
+
+Pass `--plain` immediately after `beton` to disable Rich formatting for a single invocation:
+
+```bash
+beton --plain doctor
+beton --plain note "meeting notes"
+beton --plain today
+```
+
+Each of these commands produces clean, undecorated text output without affecting your global configuration.
+
+## Enable plain mode permanently
+
+To make plain mode the default for every Beton command, save the setting to your config:
+
+```bash
+beton config set plain true
+```
+
+After this, all Beton output will be plain text by default. To go back to Rich formatting, toggle the setting off:
+
+```bash
+beton config set plain false
+```
+
+There is no per-command override to re-enable Rich output when plain mode is set globally — to restore colors and panels for interactive use, update the config back with the command above.
+
+## When to use plain mode
+
+<CardGroup cols={2}>
+  <Card title="Shell scripts" icon="scroll">
+    Capture Beton output cleanly in scripts without ANSI escape codes leaking into your variables or downstream commands.
+  </Card>
+  <Card title="Log files" icon="file-lines">
+    Write readable, artifact-free logs when redirecting Beton output to a file for later review.
+  </Card>
+  <Card title="CI/CD environments" icon="gears">
+    Many CI runners and build agents don't support color output. Plain mode keeps logs clean and parseable in those pipelines.
+  </Card>
+  <Card title="Minimal terminals" icon="display">
+    SSH sessions, stripped-down terminal emulators, and remote shells often render ANSI codes as garbage. Plain mode keeps output legible everywhere.
+  </Card>
+</CardGroup>
+
+## Difference in output
+
+In default mode, Beton wraps results in Rich panels with a title, border, and colored status icons — designed for quick visual scanning in an interactive session. In plain mode, the same information is printed as a single line of unformatted text with no surrounding decoration. The content is identical; only the presentation changes.
+
+<Tip>
+Run `beton config set plain true` once to permanently enable plain mode across all commands, or pass `--plain` on individual commands when you need clean output just for that invocation.
+</Tip>

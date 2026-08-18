@@ -1,0 +1,105 @@
+---
+title: "Beton: Local-First CLI for Everyday Computer Tasks"
+sidebarTitle: "Home"
+description: "Beton is a local-first CLI for opening apps, searching the web, saving notes, running timers, and controlling your system — no account or cloud needed."
+---
+
+Welcome to Beton. Beton is a local-first command-line tool that gives you a short, memorable interface for the things you do on your computer every day — opening apps and URLs, searching the web, jotting down notes, running focus timers, reading your clipboard, and issuing system controls. It runs entirely on your machine: no account, no server, and no cloud storage required. Install it once with `pip install beton-cli` and the `beton` command is ready to go on Windows, macOS, and Linux.
+
+<CardGroup cols={2}>
+  <Card
+    title="Introduction"
+    icon="rocket"
+    href="/introduction"
+  >
+    Learn what Beton is, how it works, and why local-first matters for a daily-driver CLI tool.
+  </Card>
+  <Card
+    title="Installation"
+    icon="download"
+    href="/installation"
+  >
+    Install Beton from PyPI or from source, verify your setup with `beton doctor`, and configure your data directory.
+  </Card>
+  <Card
+    title="Quickstart"
+    icon="bolt"
+    href="/quickstart"
+  >
+    Go from zero to your first `beton open`, `beton search`, and `beton note` in under five minutes.
+  </Card>
+  <Card
+    title="Commands Overview"
+    icon="terminal"
+    href="/commands/open"
+  >
+    Browse every Beton command, starting with `beton open` — the first and most-used command in the toolset.
+  </Card>
+</CardGroup>
+
+## Get up and running in three steps
+
+<Steps>
+  <Step title="Install Beton">
+    Install Beton from PyPI using pip. A virtual environment is recommended but not required.
+
+    <CodeGroup>
+      ```bash PyPI (recommended)
+      pip install beton-cli
+      ```
+
+      ```bash From source
+      git clone https://github.com/itsjustayush/beton-cli.git
+      cd beton-cli
+      python -m venv .venv
+      source .venv/bin/activate  # Windows: .venv\Scripts\activate
+      pip install -e ".[dev]"
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Run beton doctor">
+    Confirm that Beton is installed correctly and that your platform's capabilities — clipboard access, browser detection, system actions — are all working as expected.
+
+    ```bash
+    beton doctor
+    ```
+
+    The output lists your Python version, operating system, data directory location, and which optional features are available on your machine.
+  </Step>
+  <Step title="Try your first command">
+    Open an app, run a search, or save a note. All three examples below work immediately after installation with no extra configuration.
+
+    ```bash
+    beton open chrome
+    beton search "getting started with beton"
+    beton note "my first beton note" --tag onboarding
+    ```
+
+    <Tip>
+      Add `--dry-run` to any command to preview what Beton would do without actually doing it — a safe way to explore unfamiliar commands.
+    </Tip>
+  </Step>
+</Steps>
+
+## What you can do with Beton
+
+<CardGroup cols={2}>
+  <Card title="Open Apps & URLs" icon="folder-open">
+    Launch applications, open websites, and follow named aliases like `chrome`, `spotify`, or `github` — all with `beton open`.
+  </Card>
+  <Card title="Web Search" icon="magnifying-glass">
+    Search Google, Bing, DuckDuckGo, YouTube, GitHub, or Maps directly from the terminal, with optional incognito mode and browser selection.
+  </Card>
+  <Card title="Local Notes" icon="note-sticky">
+    Save timestamped Markdown notes to your local data directory with optional tags, then review today's entries with `beton today`.
+  </Card>
+  <Card title="Focus Timers" icon="clock">
+    Run a foreground countdown using natural durations like `25`, `25m`, `90s`, or `2h`. Add a label to keep track of what you're timing.
+  </Card>
+  <Card title="System Controls" icon="power-off">
+    Lock your screen, sleep, log out, restart, or shut down — safely, with confirmation prompts and full `--dry-run` support.
+  </Card>
+  <Card title="Configuration" icon="gear">
+    Set your preferred browser, search engine, and display style. Define custom aliases and override the data directory with `BETON_HOME`.
+  </Card>
+</CardGroup>

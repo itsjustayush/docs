@@ -1,0 +1,108 @@
+---
+title: "beton open — Launch Apps, URLs, Files, and Folders"
+sidebarTitle: "open"
+description: "Use beton open to launch applications, open URLs, files, and folders. Supports named aliases, direct paths, and raw URLs from any terminal."
+---
+
+`beton open` is your single command for launching anything on your computer. Pass it a URL, a named alias from your config, a filesystem path, or a bare application name — Beton resolves what you mean and hands it off to the appropriate system action. No browser address bars, no file manager navigation, no launcher widgets.
+
+## Syntax
+
+```bash
+beton open <target> [--browser BROWSER] [--incognito]
+beton --dry-run open <target>
+```
+
+`<target>` is a required positional argument — the thing you want to open. The optional `--dry-run` global flag shows you what Beton *would* do without actually doing it.
+
+## Flags
+
+<ParamField path="target" type="string" required>
+  The URL, alias name, filesystem path, or application name to open.
+</ParamField>
+
+<ParamField query="--browser" type="string" default="default">
+  The browser to use when opening a URL target. Accepted values: `chrome`, `edge`, `firefox`, `default`. `default` delegates to your OS default browser. Falls back to your configured `browser` if not specified.
+</ParamField>
+
+<ParamField query="--incognito" type="boolean" default="false">
+  Open a URL target in a private or incognito window. Requires `--browser` to be set to an explicit browser (not `default`). Ignored for application and filesystem targets.
+</ParamField>
+
+## How targets are resolved
+
+When you run `beton open <target>`, Beton checks your input against four rules in order, stopping at the first match:
+
+1. **Direct URL** — if the target starts with `http://` or `https://`, Beton opens it in your configured browser immediately.
+2. **Named alias** — if the target matches a key in your `aliases` config (case-insensitive), Beton uses the alias's defined kind and value (either a URL or an application name).
+3. **Filesystem path** — if the target, after tilde expansion, points to an existing file or directory on disk, Beton opens it with your system's default file handler.
+4. **Application name** — if none of the above match, Beton treats the target as an application name and attempts to launch it directly.
+
+If you type something that looks like a path (starts with `.`, `~`, `/`, or a Windows drive letter) but it doesn't exist on disk, Beton reports an error rather than guessing.
+
+## Examples
+
+<CodeGroup>
+
+```bash Open a URL
+# Open any URL directly in your default browser
+beton open https://github.com
+beton open https://news.ycombinator.com
+
+# Open a URL in a specific browser
+beton open https://github.com --browser chrome
+beton open https://github.com --browser firefox --incognito
+```
+
+```bash Open a named alias
+# Use the built-in shorthand aliases
+beton open chrome
+beton open youtube
+beton open github
+beton open figma
+```
+
+```bash Open a file or folder
+# Pass an absolute or relative path
+beton open ~/Documents
+beton open ./report.pdf
+beton open /etc/hosts
+```
+
+```bash Open an application by name
+# Launch apps that aren't URL aliases
+beton open spotify
+beton open code
+beton open slack
+```
+
+</CodeGroup>
+
+## Dry-run preview
+
+Prefix `--dry-run` before the subcommand to see exactly what Beton would do — the resolved target type, the value it would open, and the action it would take — without actually opening anything.
+
+```bash
+beton --dry-run open https://github.com
+beton --dry-run open chrome
+beton --dry-run open ~/Documents
+```
+
+This is useful for verifying alias resolution or testing scripts before running them for real.
+
+## Default aliases
+
+Beton ships with six built-in aliases. You can override or add to these in your config file.
+
+| Alias | Kind | Value |
+|---|---|---|
+| `chrome` | app | `chrome` |
+| `code` | app | `code` |
+| `spotify` | app | `spotify` |
+| `youtube` | url | `https://www.youtube.com` |
+| `github` | url | `https://github.com` |
+| `figma` | url | `https://www.figma.com` |
+
+<Tip>
+Add your own aliases with `beton config set aliases` or by editing your `config.json` directly. Each alias entry needs a `kind` (`"app"` or `"url"`) and a `value`. Run `beton path --kind config` to find the exact path to your config file.
+</Tip>

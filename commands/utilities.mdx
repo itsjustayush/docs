@@ -1,0 +1,204 @@
+---
+title: "Beton Utilities: clip, path, apps, find, process, doctor"
+sidebarTitle: "Utilities"
+description: "Reference for beton clip, path, apps, find, process, and doctor — inspect clipboard, data paths, aliases, files, processes, and runtime setup."
+---
+
+Beton's utility commands help you inspect and understand your local environment. Whether you need to peek at your clipboard contents, verify where Beton stores its data, browse your configured aliases, search for files, or check what's running on your machine, these commands surface the information you need directly in your terminal. Every command on this page is read-only — none of them write to disk, modify configuration, or produce side effects.
+
+---
+
+## `beton clip`
+
+Read the text currently stored on your system clipboard and print it to the terminal. This is useful for quickly checking what you've copied without switching windows, or for piping clipboard content into another command.
+
+**Syntax**
+
+```bash
+beton clip [--full]
+```
+
+<ParamField query="--full" type="boolean">
+  By default, output is capped at 2000 characters to keep your terminal readable. Pass `--full` to print the complete clipboard contents without truncation.
+</ParamField>
+
+**Example**
+
+```bash
+beton clip
+
+# Show the full clipboard without truncation
+beton clip --full
+```
+
+<Note>
+  Clipboard access requires a platform clipboard backend. On **Linux**, this typically means you need `xclip` or `xsel` installed — without one of these, the command will report that no clipboard backend is available. On **macOS** and **Windows**, clipboard access works natively with no additional dependencies.
+</Note>
+
+---
+
+## `beton path`
+
+Show the local data paths that Beton uses on your machine. Run this command any time you need to find, back up, or manually inspect Beton's stored data. Use the `--kind` flag to select which path you want.
+
+**Syntax**
+
+```bash
+beton path [--kind KIND]
+```
+
+<ParamField query="--kind" type="string">
+  Which path to display. Accepts `data` (the data directory), `config` (the config.json file), or `notes` (the notes.md file). Defaults to `data`.
+</ParamField>
+
+**Examples**
+
+```bash
+# Show the data directory
+beton path
+
+# Show the config file location
+beton path --kind config
+
+# Show the notes file location
+beton path --kind notes
+```
+
+The exact paths vary by platform:
+
+| Platform | Default data directory |
+|----------|----------------------|
+| Linux    | `~/.config/beton` |
+| macOS    | `~/Library/Application Support/Beton` |
+| Windows  | `%APPDATA%\Beton` |
+
+You can override all of these locations by setting the `BETON_HOME` environment variable to any directory you prefer. When `BETON_HOME` is set, Beton reads and writes all local data from that path instead.
+
+```bash
+BETON_HOME=~/Dropbox/beton beton path
+```
+
+---
+
+## `beton apps`
+
+List all application aliases that are currently configured in Beton. Aliases are short names you can pass to `beton open` to launch applications without typing a full executable path.
+
+**Syntax**
+
+```bash
+beton apps
+```
+
+**Example output**
+
+```
+Alias     Target          Status
+chrome    google-chrome   detected
+code      code            detected
+spotify   spotify         not on PATH
+```
+
+The default application aliases bundled with Beton are: `chrome`, `code`, and `spotify`. URL shortcuts such as `youtube`, `github`, and `figma` are managed separately in your config and are not shown here.
+
+<Tip>
+  Use `beton open <alias>` to launch any alias listed here — for example, `beton open code` opens Visual Studio Code. To add or update aliases, edit your `config.json` file directly or run `beton config set aliases.<name> <target>`.
+</Tip>
+
+---
+
+## `beton find`
+
+Find files matching a glob pattern anywhere below a given root directory. Results are printed as a list of matching paths, capped at a configurable limit so your terminal isn't flooded by large trees.
+
+**Syntax**
+
+```bash
+beton find <pattern> [--in ROOT] [--limit N]
+```
+
+<ParamField path="pattern" type="string" required>
+  The glob pattern to match against file names, for example `*.pdf`, `*.md`, or `report_*.csv`. Wrap the pattern in quotes to prevent your shell from expanding it prematurely.
+</ParamField>
+
+<ParamField query="--in" type="string">
+  The directory to search beneath. Defaults to your home directory if not specified.
+</ParamField>
+
+<ParamField query="--limit" type="integer">
+  The maximum number of results to return. Defaults to `50`. Increase this if you expect a large number of matches and want to see them all.
+</ParamField>
+
+**Examples**
+
+```bash
+# Find all PDFs under your home directory
+beton find "*.pdf"
+
+# Find all Markdown files under your Documents folder
+beton find "*.md" --in ~/Documents
+
+# Find Python source files in a project, capped at 20 results
+beton find "*.py" --in ~/projects --limit 20
+```
+
+---
+
+## `beton process`
+
+List running processes on your machine, optionally filtered by a name query. The output shows process IDs, command names, and arguments so you can quickly see what's active without opening a system monitor.
+
+**Syntax**
+
+```bash
+beton process [QUERY] [--limit N]
+```
+
+<ParamField path="QUERY" type="string">
+  An optional positional argument to filter results by process name. Only processes whose names contain this value (case-insensitive) will be shown. Omit it to list all running processes up to the limit.
+</ParamField>
+
+<ParamField query="--limit" type="integer">
+  The maximum number of processes to display. Defaults to `50`. Use a smaller number when you only need a quick sample, or increase it to see a broader view.
+</ParamField>
+
+**Examples**
+
+```bash
+# List all running processes (up to 50)
+beton process
+
+# Show only processes matching "chrome"
+beton process chrome
+
+# Show Python processes, limited to 10 results
+beton process python --limit 10
+```
+
+<Note>
+  Process listing is strictly read-only. Beton reports what is running — it does not kill, pause, or modify any process.
+</Note>
+
+---
+
+## `beton doctor`
+
+Inspect your runtime environment and get a clear report of which Beton capabilities are available on your system. The doctor command checks your Python version, platform, configured browser executables, clipboard backend, and other dependencies, then flags anything that might cause a command to fail.
+
+**Syntax**
+
+```bash
+beton doctor
+```
+
+**Example**
+
+```bash
+beton doctor
+```
+
+The output summarises each capability with a status indicator, making it easy to spot missing dependencies at a glance — for example, a missing clipboard backend on Linux, or a browser that Beton cannot locate.
+
+<Tip>
+  Run `beton doctor` immediately after installing Beton to confirm that your environment is fully set up. Run it again whenever a command behaves unexpectedly — it's the fastest way to narrow down whether the issue is a missing system dependency or a configuration problem.
+</Tip>

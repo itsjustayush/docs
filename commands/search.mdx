@@ -1,0 +1,75 @@
+---
+title: "beton search — Web Search Directly from Your Terminal"
+sidebarTitle: "search"
+description: "Search Google, Bing, DuckDuckGo, YouTube, GitHub, and Maps from your terminal. Supports private mode, browser selection, and custom default engines."
+---
+
+`beton search` builds a properly URL-encoded search query and opens it in your browser — no switching windows, no typing in address bars. Pick your search engine, choose which browser to use, and optionally go incognito, all from a single command. Your default engine and browser are read from your local config, so once you've set your preferences you rarely need any flags at all.
+
+## Syntax
+
+```bash
+beton search <query> [--engine ENGINE] [--browser BROWSER] [--incognito]
+```
+
+`<query>` is required. Wrap multi-word queries in quotes so your shell passes them as one argument.
+
+## Flags
+
+<ParamField query="--engine" type="string" default="google">
+  The search engine to use. Accepted values: `google`, `bing`, `duckduckgo`, `youtube`, `github`, `maps`. Falls back to your configured `search_engine` if not specified.
+</ParamField>
+
+<ParamField query="--browser" type="string" default="default">
+  The browser to open the search in. Accepted values: `chrome`, `edge`, `firefox`, `default`. `default` hands the URL off to your OS default browser. Falls back to your configured `browser` if not specified.
+</ParamField>
+
+<ParamField query="--incognito" type="boolean" default="false">
+  Open the search in a private or incognito window. Requires an explicit `--browser` value other than `default`. See the [Incognito mode](#incognito-mode) note below.
+</ParamField>
+
+## Examples
+
+```bash
+# Basic Google search (uses your configured default engine and browser)
+beton search "python tutorials"
+
+# Search on a specific engine
+beton search "async python" --engine duckduckgo
+beton search "react hooks" --engine youtube
+beton search "typer library" --engine github
+
+# Choose a specific browser
+beton search "python typer" --browser chrome
+beton search "python typer" --browser edge
+beton search "python typer" --browser firefox
+
+# Private/incognito search
+beton search "private query" --browser chrome --incognito
+beton search "private query" --browser edge --incognito
+```
+
+## Search engines
+
+Each engine maps your query onto a known search URL template. Beton percent-encodes your query before substituting it, so spaces, special characters, and non-ASCII text all work correctly.
+
+| Engine | URL pattern |
+|---|---|
+| `google` | `https://www.google.com/search?q={query}` |
+| `bing` | `https://www.bing.com/search?q={query}` |
+| `duckduckgo` | `https://duckduckgo.com/?q={query}` |
+| `youtube` | `https://www.youtube.com/results?search_query={query}` |
+| `github` | `https://github.com/search?q={query}` |
+| `maps` | `https://www.google.com/maps/search/{query}` |
+
+## Incognito mode
+
+<Note>
+`--incognito` only works when you also pass an explicit `--browser` value that is not `default`. For example, `--browser chrome --incognito` works; `--browser default --incognito` does not. This is intentional — when Beton delegates to your OS default browser handler, it has no way to guarantee that handler will open a private window. Naming a browser explicitly gives Beton full control over the launch flags it passes.
+</Note>
+
+## Set a default
+
+<Tip>
+If you always use the same search engine, set it as your default so you never need the `--engine` flag: `beton config set search_engine duckduckgo`. Similarly, `beton config set browser firefox` makes Firefox your default browser for all Beton commands.
+</Tip>

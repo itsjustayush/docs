@@ -1,0 +1,65 @@
+---
+title: "beton note — Save and Review Timestamped Local Notes"
+sidebarTitle: "note"
+description: "Use beton note to append timestamped Markdown notes to a local file. Use beton today to review notes created today. All notes stay on your machine."
+---
+
+Beton's note commands give you a fast, distraction-free way to capture thoughts without leaving the terminal. Every entry is appended to a local Markdown file with an ISO 8601 timestamp, and nothing is ever uploaded or synced to an external service. Your notes stay exactly where you put them — on your own machine.
+
+## Syntax
+
+```bash
+beton note <text> [--tag TAG]
+beton today
+```
+
+## Flags
+
+<ParamField path="text" type="string" required>
+  The note content to save. Wrap multi-word notes in quotes so the shell treats them as a single argument.
+</ParamField>
+
+<ParamField query="--tag" type="string">
+  An optional tag label attached to the note entry. Use tags to categorise notes by project, context, or any scheme that suits you.
+</ParamField>
+
+## Examples
+
+```bash
+# Save a simple note
+beton note "finish the project proposal"
+
+# Save a note with a tag
+beton note "review chapter 3" --tag study
+beton note "deploy to staging" --tag work
+beton note "buy groceries" --tag personal
+
+# View today's notes
+beton today
+```
+
+## Note format
+
+Each entry Beton writes to `notes.md` includes an ISO 8601 date-and-time stamp (with timezone offset) so you always know when a thought was captured. When you supply `--tag`, the label appears inline as a Markdown code span, making it easy to scan or grep for entries by topic. The file is plain Markdown — every line is human-readable with no proprietary encoding.
+
+A saved entry looks like this:
+
+```markdown
+- **2024-06-14T09:32:01+05:30** `#work` — deploy to staging
+```
+
+Without a tag:
+
+```markdown
+- **2024-06-14T09:32:01+05:30** — finish the project proposal
+```
+
+## Storage location
+
+<Note>
+  Notes are saved to `notes.md` inside your Beton data directory. You can open and edit this file directly in any text editor. Run `beton path` to see the exact location on your system.
+</Note>
+
+<Tip>
+  Not sure where your notes file lives? Run `beton path` at any time to print the full path to your Beton data directory. On most systems the file is at `~/.config/beton/notes.md` (Linux), `~/Library/Application Support/Beton/notes.md` (macOS), or `%APPDATA%\Beton\notes.md` (Windows).
+</Tip>

@@ -1,0 +1,94 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Beton",
+  "projectDescription": "A local-first command-line tool that provides a short, memorable interface for everyday computer actions including opening apps and URLs, web search, note-taking, timers, clipboard inspection, and system controls.",
+  "theme": "luma",
+  "primaryColor": "#ff5a1f",
+  "lightColor": "#111110",
+  "darkColor": "#7c7c74",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Commands",
+            "pages": [
+              "commands/open",
+              "commands/search",
+              "commands/notes",
+              "commands/timer",
+              "commands/system",
+              "commands/utilities"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/settings",
+              "configuration/aliases",
+              "configuration/data-storage"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/browser-control",
+              "guides/dry-run",
+              "guides/plain-mode"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/global-flags",
+              "reference/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Open applications, URLs, files, and folders with a single command",
+    "Web search with support for Google, Bing, DuckDuckGo, YouTube, GitHub, and Maps",
+    "Private/incognito browsing mode with explicit browser selection",
+    "Timestamped local Markdown note-taking with tag support",
+    "Foreground countdown timer with custom labels",
+    "Clipboard inspection",
+    "System controls: lock, sleep, logout, restart, shutdown",
+    "Dry-run mode for previewing actions without executing them",
+    "Cross-platform: Windows, macOS, Linux",
+    "Local-first — no account, no cloud, no server required",
+    "Configurable app and URL aliases",
+    "Doctor command for diagnosing runtime capabilities",
+    "Plain-mode output for minimal terminal environments"
+  ],
+  "publicApiSurface": [
+    "beton",
+    "beton help",
+    "beton open <target>",
+    "beton search <query> [--engine] [--browser] [--incognito]",
+    "beton note <text> [--tag]",
+    "beton timer <duration> [--label]",
+    "beton clip",
+    "beton today",
+    "beton find <pattern> [--root] [--limit]",
+    "beton process [--query] [--limit]",
+    "beton system <action> [--yes] [--dry-run]",
+    "beton apps",
+    "beton config [--set key=value]",
+    "beton path",
+    "beton doctor",
+    "--dry-run (global flag)",
+    "--plain (global flag)"
+  ]
+}

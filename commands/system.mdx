@@ -1,0 +1,66 @@
+---
+title: "beton system — Lock, Sleep, and Shut Down Your Computer"
+sidebarTitle: "system"
+description: "Lock, sleep, log out, restart, or shut down from the terminal with beton system. Supports dry-run preview and --yes to skip confirmation."
+---
+
+`beton system` lets you trigger OS-level power and session actions without reaching for a mouse. By default every disruptive action asks for confirmation before it runs — pass `--yes` to skip the prompt, or pass `--dry-run` before the subcommand to see exactly what command Beton would execute without doing anything.
+
+## Syntax
+
+```bash
+beton system <action> [--yes]
+beton --dry-run system <action>
+```
+
+## Available actions
+
+| Action | Effect |
+|---|---|
+| `lock` | Lock the screen/session |
+| `sleep` | Suspend the system |
+| `logout` | End the current user session |
+| `restart` | Reboot the computer |
+| `shutdown` | Power off the computer |
+
+## Flags
+
+<ParamField path="action" type="string" required>
+  The system action to perform. Must be one of: `lock`, `sleep`, `logout`, `restart`, or `shutdown`.
+</ParamField>
+
+<ParamField query="--yes" type="boolean">
+  Skip the interactive confirmation prompt and execute the action immediately. Use with caution — there is no undo for a shutdown or restart.
+</ParamField>
+
+<ParamField query="--dry-run" type="boolean">
+  A global flag (placed before the subcommand) that prints the underlying OS command Beton would run without actually executing it. Combine with any action to preview behaviour before committing.
+</ParamField>
+
+## Examples
+
+```bash
+# Lock the screen
+beton system lock
+
+# Sleep without confirmation
+beton system sleep --yes
+
+# Preview a restart without doing it
+beton --dry-run system restart
+
+# Shut down immediately
+beton system shutdown --yes
+```
+
+## Platform-specific behavior
+
+<Note>
+  Beton uses the native OS mechanism on each platform — `loginctl`/`systemctl` on Linux, `osascript`/`pmset` on macOS, and `shutdown.exe`/`rundll32.exe` on Windows. The behaviour is equivalent across platforms, so the same command works regardless of which OS you are on.
+</Note>
+
+## Safety model
+
+<Warning>
+  Beton runs with your user permissions and does not elevate to administrator or root. Some actions — such as shutdown on certain Linux setups — may require system-level privileges. If a command reports a permission-denied error, check your platform's configuration (e.g. `polkit` rules or `sudoers` entries) to grant your user the necessary rights.
+</Warning>

@@ -1,0 +1,50 @@
+---
+title: "Beton Data Storage: Config and Notes File Locations"
+sidebarTitle: "Data Storage"
+description: "Beton stores all configuration and notes locally. Learn where data is saved on each platform and how to use BETON_HOME to set a custom storage location."
+---
+
+Beton is local-first — all your data lives on your machine, never on a remote server. This page explains exactly where everything is stored across platforms and how to point Beton at a different directory when you need more control.
+
+## Default locations
+
+Beton follows each platform's standard application data convention.
+
+| Platform | Default Location |
+|---|---|
+| Linux | `~/.config/beton` |
+| macOS | `~/Library/Application Support/Beton` |
+| Windows | `%APPDATA%\Beton` |
+
+## What's stored
+
+Two files make up Beton's entire local footprint:
+
+- **`config.json`** — your settings and aliases, written whenever you run `beton config set` or edit the file directly.
+- **`notes.md`** — all notes saved with `beton note`, stored as an append-only Markdown file with timestamps.
+
+## View paths
+
+To print the resolved paths for your config file and notes file on the current machine, run:
+
+```bash
+beton path
+```
+
+## Custom data directory
+
+Set the `BETON_HOME` environment variable to redirect all reads and writes to a directory of your choice. This is useful for isolated testing, per-project configurations, or keeping your data on an external drive.
+
+```bash
+# Use a custom directory for all Beton data
+BETON_HOME=/tmp/beton-test beton note "test note"
+
+# Useful for testing or keeping data on a different drive
+BETON_HOME=/mnt/external/beton beton note "backup note"
+```
+
+When `BETON_HOME` is set, Beton creates the directory if it doesn't exist and stores both `config.json` and `notes.md` there instead of the platform default.
+
+<Note>
+  Beton never uploads your data. Notes, configuration, and command results stay on your machine at all times. Network access only occurs when you explicitly request a web action such as `beton search`.
+</Note>

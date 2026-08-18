@@ -1,0 +1,57 @@
+---
+title: "What Is Beton? A Local-First CLI for Everyday Tasks"
+sidebarTitle: "Introduction"
+description: "Beton is a local-first CLI for opening apps, searching the web, taking notes, running timers, and controlling your system — no account required."
+---
+
+Beton is a command-line tool built around one idea: your computer should respond to short, memorable commands. Whether you want to open an app, fire off a web search, jot down a thought, or shut down your machine, Beton gives you a single entry point — `beton` — that works the same way on Windows, macOS, and Linux. Everything runs locally. There is no account to create, no server to connect to, and no data leaving your machine unless you explicitly ask Beton to open a web page.
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Open Anything" icon="folder-open">
+    Launch apps, open URLs, and navigate to files or folders — all from a single `beton open` command.
+  </Card>
+  <Card title="Web Search" icon="magnifying-glass">
+    Search Google, Bing, DuckDuckGo, YouTube, GitHub, or Maps directly from your terminal, with optional incognito mode.
+  </Card>
+  <Card title="Notes" icon="note-sticky">
+    Append timestamped Markdown notes to a local file and review today's entries any time with `beton today`.
+  </Card>
+  <Card title="Timer" icon="clock">
+    Start a focused foreground countdown in seconds, minutes, or hours — no app switching required.
+  </Card>
+  <Card title="System Controls" icon="power-off">
+    Lock, sleep, logout, restart, or shut down your machine with a built-in confirmation step to prevent accidents.
+  </Card>
+  <Card title="No Account Needed" icon="lock">
+    Beton requires no sign-up, no API key, and no cloud service. Install it and start using it immediately.
+  </Card>
+</CardGroup>
+
+## How Beton Works
+
+Every action follows the same pattern: `beton <command> <args>`. You type what you want to do, optionally pass flags to refine the behaviour, and Beton handles the rest. Commands are short by design — `open`, `search`, `note`, `timer`, `clip`, `system` — so they stay easy to remember and fast to type.
+
+Two global flags are available on every command:
+
+- `--dry-run` — describes what Beton *would* do without actually doing it. Use this before running a system action or opening a URL to double-check the resolved target.
+- `--plain` — disables colour and decorative output for terminals that don't support Rich formatting, or for piping output to other tools.
+
+Run `beton` with no arguments to see the brand screen and a set of quick examples. Run `beton help` for an example-driven overview of core commands, or append `--help` to any command for its full option reference.
+
+## Privacy
+
+<Note>
+  All Beton data — notes, configuration, command results — is stored only on your local machine. Clipboard contents are never sent remotely or written to logs. Network access occurs exclusively when you explicitly request a web action, such as running `beton search` or opening a URL with `beton open`.
+</Note>
+
+## Platform Support
+
+Beton runs on all three major desktop platforms. The `beton doctor` command inspects your specific environment and reports which optional capabilities (such as browser paths or clipboard tools) are available.
+
+| Platform | Supported | Local data location                        |
+| -------- | --------- | ------------------------------------------ |
+| Linux    | ✅        | `~/.config/beton`                          |
+| macOS    | ✅        | `~/Library/Application Support/Beton`      |
+| Windows  | ✅        | `%APPDATA%\Beton`                          |

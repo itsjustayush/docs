@@ -1,0 +1,176 @@
+---
+title: "Beton Troubleshooting: Common Errors and How to Fix Them"
+sidebarTitle: "Troubleshooting"
+description: "Fix common Beton issues: command not found, clipboard not working, browser not detected, permission errors, and system command failures."
+---
+
+This page covers the most common issues you might encounter when using Beton and how to resolve them. Each section describes what causes the problem and the fastest path to a working fix. When in doubt, running `beton doctor` is always a good first step — it inspects your runtime environment and reports which capabilities are available on your system.
+
+<Accordion title='`beton: command not found`'>
+
+**Cause:** Beton is not installed, or the Python `bin` directory where CLI entry points are written is not on your `PATH`.
+
+**How to fix:**
+
+1. Verify that the package is installed:
+   ```bash
+   pip show beton-cli
+   ```
+   If the command returns nothing, Beton is not installed in the active Python environment.
+
+2. Try invoking Beton through the module as a fallback to confirm it's reachable:
+   ```bash
+   python -m beton --help
+   ```
+
+3. Reinstall the package:
+   ```bash
+   pip install beton-cli
+   ```
+
+4. If you're using a virtual environment, make sure it's activated before running `beton`. The entry point is only available inside the environment it was installed into.
+
+<Tip>
+  On some systems, pip installs scripts to a user-local directory (e.g., `~/.local/bin` on Linux). Add that directory to your `PATH` if it isn't already there.
+</Tip>
+
+</Accordion>
+
+<Accordion title="Clipboard command returns nothing or fails">
+
+**Cause:** On Linux, Beton relies on a clipboard backend (`xclip` or `xsel`) that is not installed by default. This is a Linux-only limitation — macOS and Windows have native clipboard APIs that Beton uses automatically.
+
+**How to fix:**
+
+Install `xclip` using your package manager:
+
+```bash
+# Ubuntu / Debian
+sudo apt install xclip
+
+# Arch Linux
+sudo pacman -S xclip
+```
+
+After installing, run `beton clip` again. You can also confirm that clipboard is listed as available:
+
+```bash
+beton doctor
+```
+
+Look for a `clipboard` line in the output. If it still shows as unavailable after installing `xclip`, try installing `xsel` as an alternative backend:
+
+```bash
+# Ubuntu / Debian
+sudo apt install xsel
+
+# Arch Linux
+sudo pacman -S xsel
+```
+
+</Accordion>
+
+<Accordion title="Browser not detected for `--browser chrome` (or edge / firefox)">
+
+**Cause:** Beton searches for the browser executable on your system `PATH`. If the browser is installed but its executable directory is not on `PATH`, Beton cannot find it.
+
+**How to fix:**
+
+1. Confirm the browser is installed and discoverable:
+   ```bash
+   beton doctor
+   ```
+   The output lists which browsers were detected. Only detected browsers can be used by name.
+
+2. If the browser you need is missing from the list, ensure its installation directory is on your `PATH`, or reinstall the browser so it registers itself correctly.
+
+3. As an immediate workaround, use `--browser default` to delegate the choice to your operating system:
+   ```bash
+   beton search "query" --browser default
+   ```
+
+</Accordion>
+
+<Accordion title="`--incognito` flag rejected">
+
+**Cause:** The `--incognito` flag was used together with `--browser default`. A generic OS handoff opens your default browser through a standard protocol handler and cannot guarantee that it opens in a private window.
+
+**How to fix:**
+
+Specify an explicit browser alongside `--incognito`:
+
+```bash
+beton search "query" --browser chrome --incognito
+beton search "query" --browser firefox --incognito
+beton search "query" --browser edge --incognito
+```
+
+When you name a specific browser, Beton launches it directly and can pass the correct private-mode flag (`--incognito` for Chrome, `--private-window` for Firefox, etc.).
+
+</Accordion>
+
+<Accordion title="System command returns permission denied">
+
+**Cause:** Actions like `sleep`, `shutdown`, and `restart` interact with system-level facilities that may require elevated privileges depending on your platform and configuration. On some Linux setups, for example, invoking `systemctl suspend` as a non-root user without the appropriate `polkit` rules will result in a permission error.
+
+**How to fix:**
+
+1. Use `--dry-run` to inspect the exact command Beton would run:
+   ```bash
+   beton --dry-run system sleep
+   beton --dry-run system shutdown
+   ```
+
+2. Take the printed command and run it manually with `sudo` or the appropriate privilege escalation for your environment.
+
+3. On Linux, check whether your user is in the relevant group or whether a `polkit` rule needs to be added to grant permission for the specific `systemctl` action.
+
+<Warning>
+  Never run `beton system shutdown` or `beton system restart` with `sudo` unless you fully understand the implications. Prefer adjusting `polkit` rules instead.
+</Warning>
+
+</Accordion>
+
+<Accordion title="`beton doctor` shows missing capabilities">
+
+**What it means:** Missing capabilities are non-fatal. Beton only needs the capabilities relevant to the commands you actually use. A missing entry in `beton doctor` output does not prevent Beton from working unless you specifically invoke a feature that depends on it.
+
+**Common missing items and their fixes:**
+
+| Missing capability | What it affects | Fix |
+|--------------------|-----------------|-----|
+| `clipboard` (Linux) | `beton clip` | Install `xclip`: `sudo apt install xclip` |
+| `chrome` / `firefox` / `edge` | `--browser chrome` (or `firefox`, `edge`) | Install the browser and ensure it's on `PATH` |
+| `xdg-open` (Linux) | Opening files and URLs on Linux | Install via your package manager: `sudo apt install xdg-utils` |
+
+Review each line in `beton doctor` output for context. Items flagged as unavailable will include a short description of what they are used for, helping you decide whether you need to act.
+
+</Accordion>
+
+<Accordion title="Notes not appearing in `beton today`">
+
+**Cause:** `beton today` filters notes by today's date. Notes saved on a previous day will not appear. The issue can also occur if you have multiple Beton data directories in use — for instance, if the `BETON_HOME` environment variable points to a different location than where your notes were originally saved.
+
+**How to fix:**
+
+1. Check where Beton is storing its data:
+   ```bash
+   beton path
+   ```
+
+2. Open the notes file at the path shown and verify that the timestamps in the file match today's date.
+
+3. If you use `BETON_HOME` to override the data directory, confirm that it's set to the same value in every terminal session where you create and read notes:
+   ```bash
+   echo $BETON_HOME
+   ```
+
+<Tip>
+  If you need to find older notes, open the notes Markdown file directly — all notes across all dates are stored there, not just today's.
+</Tip>
+
+</Accordion>
+
+<Note>
+  If you're experiencing an issue not covered here, run `beton doctor` and include its full output when asking for help. It captures your platform, Python version, and available capabilities in one place, which makes diagnosing problems much faster.
+</Note>

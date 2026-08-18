@@ -1,0 +1,76 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Beton",
+  "theme": "luma",
+  "favicon": "https://media.brand.dev/b6047c6e-80db-418c-ac85-a6fff9a5ab4e.svg",
+  "colors": {
+    "primary": "#ff5a1f",
+    "light": "#111110",
+    "dark": "#7c7c74"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Space Grotesk"
+    },
+    "body": {
+      "family": "IBM Plex Mono"
+    }
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/itsjustayush/beton-cli"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Commands",
+            "pages": [
+              "commands/open",
+              "commands/search",
+              "commands/notes",
+              "commands/timer",
+              "commands/system",
+              "commands/utilities"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/settings",
+              "configuration/aliases",
+              "configuration/data-storage"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/browser-control",
+              "guides/dry-run",
+              "guides/plain-mode"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/global-flags",
+              "reference/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
